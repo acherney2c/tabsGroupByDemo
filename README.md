@@ -98,18 +98,6 @@ A single `engine.subscribe()` re-renders the component on every state change, ke
 
 ---
 
-## StrictMode note
-
-The engine is created once at **module scope**, and `executeFirstSearch()` is called immediately at that point — not inside a `useEffect`. This prevents React StrictMode's double-invocation of effects from aborting the in-flight request.
-
-```ts
-// Tabs.tsx — outside the component function
-const {engine, tabControllers} = createEngine();
-engine.executeFirstSearch();
-```
-
----
-
 ## Relevant Coveo documentation
 
 - [Headless search engine — `preprocessRequest`](https://docs.coveo.com/en/headless/latest/reference/search/engine/)
